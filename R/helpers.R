@@ -761,7 +761,7 @@ shuffle <- function(x, size = length(x), seed = NULL)
 
 #' @noRd
 # Shuffle with replacement ----
-# Updated 11.10.2026
+# Updated 15.11.2026
 shuffle_replace <- function(x, size = length(x), seed = NULL)
 {
 
@@ -769,9 +769,9 @@ shuffle_replace <- function(x, size = length(x), seed = NULL)
   return(
     x[.Call(
       "r_xoshiro_shuffle_replace",
-      as.integer(seq_along(x)), compiled_seed(seed),
+      as.integer(seq_along(x)), as.integer(size), compiled_seed(seed),
       PACKAGE = "SemNeT"
-    )][seq_len(size)]
+    )]
   )
 
 }
@@ -799,7 +799,7 @@ parallel_process <- function(iterations, FUN, ..., cores = 1, progress = TRUE)
   if(cores > 1){
 
     # Get available cores from every method
-    available <- future::availableCores(which = "all")
+    available <- parallelly::availableCores(which = "all")
 
     # Ignore 'mc.cores' because {future} sets it to 1 inside
     # background workers (e.g., the Shiny app's tasks)

@@ -91,7 +91,7 @@ plot.bootstrap_SemNeT <- function(
   }
 
   # Remove {ggplot2} variable notes
-  group <- value <- NULL
+  group <- value <- lower <- upper <- center <- NULL
 
   # Argument errors
   ci_type <- match.arg(ci_type)

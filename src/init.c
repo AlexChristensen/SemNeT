@@ -7,7 +7,7 @@ extern SEXP r_louvain(SEXP r_input_network, SEXP r_resolution, SEXP r_seed, SEXP
 extern SEXP r_signed_modularity(SEXP r_input_network, SEXP r_input_memberships, SEXP r_resolution);
 extern SEXP r_xoshiro_seeds(SEXP n, SEXP r_seed);
 extern SEXP r_xoshiro_shuffle(SEXP r_vector, SEXP r_seed);
-extern SEXP r_xoshiro_shuffle_replace(SEXP r_vector, SEXP r_seed);
+extern SEXP r_xoshiro_shuffle_replace(SEXP r_vector, SEXP r_size, SEXP r_seed);
 
 // Register native routines
 static const R_CallMethodDef CallEntries[] = {
@@ -35,7 +35,7 @@ static const R_CallMethodDef CallEntries[] = {
     {
         "r_xoshiro_shuffle_replace", // Name of function call in R
         (DL_FUNC)&r_xoshiro_shuffle_replace, // Name of C function
-        2 // Number of arguments
+        3 // Number of arguments
     },
     {NULL, NULL, 0}
 

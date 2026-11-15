@@ -1,7 +1,7 @@
 Package: SemNeT
 Title: Methods and Measures for Semantic Network Analysis
 Version: 2.1.1
-Date: 2026-10-22
+Date: 2026-11-15
 Authors@R: c(
     person("Alexander P.", "Christensen", email = "alexpaulchristensen@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0000-0002-9798-7037")),
     person("Yoed N.", "Kenett", role = c("aut", "ctb"), comment = c(ORCID = "0000-0003-3872-7689")),
@@ -17,7 +17,7 @@ Depends: R (>= 3.6.0)
 License: GPL (>= 3.0)
 Encoding: UTF-8
 LazyData: true
-Imports: methods, utils, stats, graphics, future, future.apply, progressr, igraph, qgraph, car, broom, effects
+Imports: methods, utils, stats, graphics, future, future.apply, parallelly, progressr, igraph, qgraph, car, broom, effects
 Suggests: testthat (>= 3.0.0), shiny (>= 1.8.0), shinyjs, shinyalert, DT,
     promises, spreadr, shinyMatrix, shinyBS, readxl, foreign,
     R.matlab, tools, ggplot2

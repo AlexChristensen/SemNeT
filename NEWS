@@ -1,9 +1,5 @@
 Changes in version 2.1.1
 
-o UPDATE: `pf` gains `method` for the distance between responses (`"chebyshev"`, the default and the distance before 2.1.0, `"euclidean"`, `"manhattan"`, `"cosine"`, `"hamming"`, `"jaccard"`, or `"paulsen"`, the response-order distance of 2.1.0); the distance is a modeling choice, and only `"paulsen"` needs response order (the others also accept a binary matrix)
-
-o ADD: `pf` `q` and `r` arguments (Pathfinder parameters; defaults `NULL`, meaning n - 1, and `Inf` are the previous behavior, computed with MST-Pathfinder); other settings use the general Pathfinder definition, and the documentation suggests an `r` for each distance
-
 o FIX: `cn` returned the wrong nodes whenever the network had isolated words: the largest component was found on a network without its isolates but indexed into the full one, so the returned nodes (and their edges) were not the largest component
 
 o FIX: `convert2igraph` treated a node whose signed edges cancel (e.g., +1 and -1) as unconnected; it now requires a symmetric network, keeps the matrix form with a single edge, and documents that it drops nodes without edges
@@ -24,6 +20,10 @@ o FIX: `bad_response` ignores whitespace around responses (`" "`, `"   "`, `" NA
 
 o FIX: Louvain aggregation (`q`) counted the self-loops of an aggregated community twice
 
+o FIX: the Shiny app's `cores` input had no effect because the background task's worker reported one available core; `cores` is now capped at the machine's cores instead
+
+o UPDATE: `pf` gains `method` for the distance between responses (`"chebyshev"`, the default and the distance before 2.1.0, `"euclidean"`, `"manhattan"`, `"cosine"`, `"hamming"`, `"jaccard"`, or `"paulsen"`, the response-order distance of 2.1.0); the distance is a modeling choice, and only `"paulsen"` needs response order (the others also accept a binary matrix)
+
 o UPDATE: `cc` requires a symmetric network, and `type = "global"` returns `NaN` for a network without connected triples (`na.rm` then only affects the per-node attribute)
 
 o UPDATE: `cn` requires a whole-number `window` smaller than the mean number of responses (Goni et al., 2011), and warns and returns an empty network when no pair co-occurs significantly; the documentation states that only the largest component is returned
@@ -38,21 +38,21 @@ o UPDATE: legacy `CN` accepts `cutoff`
 
 o UPDATE: `plot.bootstrap_SemNeT` draws a bootstrap confidence interval of each group's value below its boxplot (`ci`, `ci_level`, `ci_type`; not drawn for node bootstraps)
 
-o ADD: `plot.permutation_SemNeT` plots each measure's permutation null distribution as a raincloud plot with the observed difference, the central range of the null distribution below the boxplot (`null_range`, `level`), and the p-value in each panel title
-
-o FIX: the Shiny app's `cores` input had no effect because the background task's worker reported one available core; `cores` is now capped at the machine's cores instead
-
-o ADD: the Shiny app's Permutation tab has a "Generate Permutation Plot" button (`plot.permutation_SemNeT`)
-
 o UPDATE: the Shiny app's Export tab only shows the download buttons of results that have finished
 
 o UPDATE: the Shiny app's Permutation tab tests all measures (ASPL, CC, and Q) by default; the measures are checkboxes
 
-o ADD: the Shiny app's Load Data tab has a "Random Seed" input (0 for none), passed to every analysis that uses randomness (network measures' modularity, random networks, bootstrap, permutation, and random walks) for reproducible results
-
 o UPDATE: the Shiny app's Bootstrap and Permutation tabs show the same tables as `print.bootstrap_test_SemNeT` and `print.permutation_SemNeT` (header, run settings, network sizes, comparison, table, and notes); the Spreading Activation tab shows each node's activation at the selected time step
 
+o ADD: `pf` `q` and `r` arguments (Pathfinder parameters; defaults `NULL`, meaning n - 1, and `Inf` are the previous behavior, computed with MST-Pathfinder); other settings use the general Pathfinder definition, and the documentation suggests an `r` for each distance
+
+o ADD: `plot.permutation_SemNeT` plots each measure's permutation null distribution as a raincloud plot with the observed difference, the central range of the null distribution below the boxplot (`null_range`, `level`), and the p-value in each panel title
+
 o ADD: `cc` `type`: `"average"` (default; the average of the nodes' local clustering coefficients, as before) or `"global"` (3 x triangles / connected triples; `igraph::transitivity(type = "global")`); the weighted (and signed) global coefficient is the ratio of the summed triangle intensities (Onnela et al., 2005) to the number of connected triples; `semantic_network_measures` and `random_network_test` pass it on as `cc_type`
+
+o ADD: the Shiny app's Permutation tab has a "Generate Permutation Plot" button (`plot.permutation_SemNeT`)
+
+o ADD: the Shiny app's Load Data tab has a "Random Seed" input (0 for none), passed to every analysis that uses randomness (network measures' modularity, random networks, bootstrap, permutation, and random walks) for reproducible results
 
 o REMOVE: `tmfg` `depend` argument (an asymmetric matrix is an error; the documented rule was never what the code did); the legacy `TMFG` ignores `depend` with a warning
 
